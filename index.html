@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <meta name="theme-color" content="#17152b">
+  <title>Exploding Cats Online</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <main id="app">
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-cat">🐱</span><span>EXPLODING <b>CATS</b><small>ONLINE PARTY GAME</small></span></a>
+      <div id="connection" class="connection"><i></i> Đang kết nối</div>
+    </header>
+
+    <section id="home" class="screen">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">🐾 BÀN TIỆC MÈO HỖN LOẠN</div>
+          <h1>Đừng để<br><span>mèo nổ!</span></h1>
+          <p>Rút bài, tung chiêu và sống sót lâu hơn bạn bè. Một chút chiến thuật, một chút may mắn — và rất nhiều tiếng cười.</p>
+          <div class="home-actions">
+            <button id="createBtn" class="btn primary">＋ Tạo phòng mới</button>
+            <div class="join-row"><input id="roomCode" maxlength="6" placeholder="MÃ PHÒNG"><button id="joinBtn" class="btn secondary">Vào phòng</button></div>
+          </div>
+          <div class="micro">2–6 NGƯỜI · KHÔNG CẦN TÀI KHOẢN · MIỄN PHÍ</div>
+        </div>
+        <div class="hero-art">
+          <div class="orbit orbit1"></div><div class="orbit orbit2"></div>
+          <div class="cat-hero">🐈</div><div class="bomb-bubble">💣</div><div class="spark s1">✦</div><div class="spark s2">✧</div>
+          <div class="floating-card fc1">🧯</div><div class="floating-card fc2">🔮</div><div class="floating-card fc3">⚔️</div>
+        </div>
+      </div>
+      <div class="how-grid">
+        <div><span>01</span><b>Tạo phòng</b><small>Chia sẻ link hoặc mã phòng.</small></div>
+        <div><span>02</span><b>Mời hội bạn</b><small>2–6 người cùng tham gia.</small></div>
+        <div><span>03</span><b>Sống sót!</b><small>Đừng rút trúng Mèo Nổ.</small></div>
+      </div>
+    </section>
+
+    <section id="lobby" class="screen hidden">
+      <div class="section-head"><div><div class="eyebrow">PHÒNG CHỜ</div><h2>Chuẩn bị nhập cuộc</h2></div><span class="room-pill">PHÒNG <b id="lobbyCode">------</b></span></div>
+      <div class="invite-panel"><div><b>📨 Mời bạn bè tham gia</b><small>Gửi link này cho mọi người cùng vào phòng.</small><strong id="inviteLink"></strong></div><button id="copyLink" class="btn secondary">Sao chép link</button></div>
+      <div class="players-panel"><div class="panel-title">Người chơi <span id="playerCount">0/6</span></div><div id="lobbyPlayers" class="lobby-players"></div></div>
+      <div class="lobby-bottom"><p id="lobbyHint">Đang chờ thêm người chơi...</p><button id="startBtn" class="btn primary">Bắt đầu trận đấu →</button></div>
+    </section>
+
+    <section id="game" class="screen hidden">
+      <div class="game-head"><div><div class="eyebrow">ĐANG DIỄN RA</div><h2>Đấu trường mèo nổ</h2></div><div class="game-head-actions"><button id="soundToggle" class="sound-toggle" type="button" aria-label="Bật tắt âm thanh">🔊 Âm thanh</button><div class="room-pill">PHÒNG <b id="gameCode">------</b></div></div></div>
+      <div class="table">
+        <div class="table-vignette"></div>
+        <aside class="activity-panel"><b>◷ Lịch sử lượt chơi</b><div id="activityLog"></div></aside>
+        <div class="table-top"><div id="opponents" class="opponents"></div></div>
+        <div class="center-play">
+          <div class="deck-stack" id="drawDeck"><div class="deck-back"><span>🐾</span><b>RÚT BÀI</b><small id="deckCount">0 LÁ</small></div></div>
+          <div class="table-status"><div class="turn-label" id="turnLabel">Đang chờ...</div><div class="last-message" id="lastMessage">Chúc may mắn!</div><div id="peekArea" class="peek-area hidden"></div></div>
+          <div class="discard-pile"><div class="discard-card"><span class="discard-symbol">🐾</span><small>BÀI ĐÃ ĐÁNH</small></div></div>
+        </div>
+        <div class="table-bottom">
+          <div class="my-player"><div id="myAvatar" class="avatar me-avatar avatar-art"></div><div><b id="myName">Bạn</b><small id="myStatus">Đến lượt của bạn</small></div></div>
+          <div id="myHand" class="my-hand"></div>
+          <div class="game-controls"><button id="drawBtn" class="btn primary draw-btn">Rút 1 lá bài</button><button id="leaveBtn" class="btn ghost">Rời bàn</button></div>
+        </div>
+      </div>
+      <div class="rules-note">💡 Mỗi lượt, hãy sử dụng thẻ nếu muốn rồi rút 1 lá. Người cuối cùng còn sống sẽ chiến thắng.</div>
+    </section>
+
+    <section id="finished" class="screen hidden">
+      <div class="winner-card"><div id="winnerAvatar" class="winner-avatar">🏆</div><div class="eyebrow">TRẬN ĐẤU KẾT THÚC</div><h2 id="winnerTitle">Chiến thắng!</h2><p id="winnerText">Bạn là người sống sót cuối cùng.</p><button id="backHome" class="btn primary">Về trang chủ</button></div>
+    </section>
+    <div id="toast" class="toast hidden"></div>
+  <div id="explosionOverlay" class="explosion-overlay hidden" aria-hidden="true"><div class="explosion-flash"></div><div class="explosion-burst">💥</div><div class="explosion-caption">MÈO NỔ!</div></div>
+  </main>
+
+  <div id="nameModal" class="modal">
+    <div class="modal-card name-card"><div class="modal-cat">🐾</div><h3>Chọn mèo nhập cuộc!</h3><p>Đặt nickname và chọn nhân vật đại diện của bạn.</p><input id="nickname" maxlength="18" placeholder="Nickname của bạn"><div class="avatar-picker-title">CHỌN NHÂN VẬT</div><div id="avatarPicker" class="avatar-picker"></div><button id="confirmName" class="btn primary full">Vào cuộc thôi!</button><button id="cancelName" class="text-btn">Để sau</button></div>
+  </div>
+  <div id="targetModal" class="modal hidden">
+    <div class="modal-card"><h3>Chọn mục tiêu 🎯</h3><p>Muốn dùng thẻ lên ai nào?</p><div id="targetList" class="target-list"></div><button id="cancelTarget" class="text-btn">Hủy</button></div>
+  </div>
+  <div id="defuseModal" class="modal hidden">
+    <div class="modal-card"><div class="modal-cat">🧯</div><h3>Thoát nạn trong gang tấc!</h3><p>Chọn vị trí đặt lại lá Mèo Nổ vào bộ bài.</p><div class="defuse-options"><button data-position="top">⬆️ Đầu bộ bài</button><button data-position="random">🎲 Ngẫu nhiên</button><button data-position="bottom">⬇️ Cuối bộ bài</button></div></div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
